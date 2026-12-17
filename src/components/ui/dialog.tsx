@@ -5,7 +5,7 @@ import { useRef, useId } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
-import { useDialogFocus } from "./useDialogFocus";
+import { useModalKeyboard } from "@/hooks/use-modal-keyboard";
 
 export interface DialogProps {
   open: boolean;
@@ -33,7 +33,7 @@ export function Dialog({
   const titleId = useId();
   const descriptionId = useId();
 
-  useDialogFocus({ open, onClose, panelRef: dialogRef, contentRef, dismissible });
+  useModalKeyboard({ open, onClose, containerRef: dialogRef, dismissible });
 
   if (!open) return null;
 
