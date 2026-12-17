@@ -38,6 +38,7 @@ import { formatAmountInput } from "@/lib/amountInput";
 import { amountSanitizeMessage, getAssetDecimalPlaces, sanitizePastedAmount } from "@/lib/amountSanitize";
 import {
   createExpenseFormSchema,
+  expenseFormSchema as expenseCreationSchema,
   type ExpenseFormValues,
 } from "@/lib/validations/expense";
 import { MAX_DECIMAL_PLACES, parseExactAmount } from "@/lib/money";
