@@ -20,6 +20,7 @@ import { ExpenseFilterBar, type ActivityFilters } from "./ExpenseFilterBar";
 import { countActiveExpenseFilters, filterExpenses, type ExpenseFilterValues } from "@/lib/expenseFilters";
 import { formatTimestamp } from "@/lib/datetime";
 import type { Expense } from "@/lib/types";
+import { ErrorBoundary } from "../ui/ErrorBoundary";
 
 import { SkeletonBoundary, ExpenseListSkeleton } from "../ui/skeleton";
 
@@ -121,7 +122,11 @@ export function ExpenseList({
         ) : (
           <ul className="space-y-3">
             {visible.map((expense) => (
-              <li key={expense.id}>{renderExpense ? renderExpense(expense) : <DefaultExpenseRow expense={expense} />}</li>
+              <li key={expense.id}>
+                <ErrorBoundary>
+                  {renderExpense ? renderExpense(expense) : <DefaultExpenseRow expense={expense} />}
+                </ErrorBoundary>
+              </li>
             ))}
           </ul>
         )}

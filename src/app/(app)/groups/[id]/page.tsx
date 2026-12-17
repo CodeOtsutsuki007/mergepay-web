@@ -232,7 +232,9 @@ export default function GroupDetailPage() {
                   Expenses ({filteredExpenses.length}{filteredExpenses.length !== expenses.length ? ` of ${expenses.length}` : ""})
                 </h2>
 
-                <ExpenseListFilters groupId={groupId} expenses={expenses} members={members} onChange={onFilterChange} />
+                <ErrorBoundary>
+                  <ExpenseListFilters groupId={groupId} expenses={expenses} members={members} onChange={onFilterChange} />
+                </ErrorBoundary>
 
                 {expensesQuery.isPending && (
                   <ListSkeleton rows={5} variant="expense" />
