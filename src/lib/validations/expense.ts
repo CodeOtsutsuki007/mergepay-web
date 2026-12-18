@@ -146,8 +146,15 @@ export function createExpenseFormSchema({
     });
   });
 }
+export const expenseShareSchema = z.object({
+  userId: z.string().trim().min(1, "Participant is required"),
+  amount: z.string().optional(),
+  percent: z.number().optional(),
+});
+
 export const expenseFormSchema = z.object({
-  title: z.string().min(1, "Description is required").max(100, "Description is too long"),
+  title: z.string().min(1, "Title is required").max(100, "Title is too long"),
+  description: z.string().optional(),
   amount: z.string().min(1, "Amount is required").refine(
     (val) => {
       const num = parseFloat(val);
@@ -156,14 +163,12 @@ export const expenseFormSchema = z.object({
     { message: "Amount must be greater than zero" }
   ),
   assetCode: z.string().min(1, "Currency is required"),
+  assetIssuer: z.string().nullable().optional(),
   payerUserId: z.string().min(1, "Payer is required"),
   splitType: z.enum(["equal", "custom", "percentage"]),
-  shares: z.array(z.object({
-    userId: z.string(),
-    amount: z.string().optional(),
-    percent: z.string().optional(),
-    weight: z.number().optional(),
-  })).min(1, "At least one participant must be selected"),
+  shares: z.array(expenseShareSchema).min(1, "At least one participant must be selected"),
+  memo: z.string().nullable().optional(),
+  receiptUrl: z.string().nullable().optional(),
 });
 
 export type ExpenseFormValues = z.infer<typeof expenseFormSchema>;
@@ -197,5 +202,5 @@ export function describeSplitImbalance(calc: SplitCalculation): string | null {
 }
 
 export function describeSplitImbalanceUnknown(calc: unknown): string | null {
-  return describeSplitImbalance(calc as SplitCalculation);
+  return describeSplitImbalance(calc as any);
 }
